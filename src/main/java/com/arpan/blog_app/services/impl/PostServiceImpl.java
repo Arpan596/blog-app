@@ -1,5 +1,7 @@
 package com.arpan.blog_app.services.impl;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -44,7 +46,7 @@ public class PostServiceImpl implements PostService {
         .orElseThrow(()->new ResourceNotFoundException("Category", "categoryId", categoryId));
 
         Post post = this.modelMapper.map(postDto, Post.class);
-        // post.setAddedDateTime(LocalDateTime.now());
+        post.setAddedDateTime(Date.valueOf(LocalDate.now()));
         post.setUser(user);
         post.setCategory(category);
 
@@ -56,6 +58,8 @@ public class PostServiceImpl implements PostService {
     @Override
     public PostDto updatePost(PostDto postDto, Integer postId) {
         Post post = this.postRepo.findById(postId).orElseThrow(() -> new ResourceNotFoundException("post", "Post id", postId));
+        // Category category = this.categoryRepo.findById(postId).orElseThrow(() -> new ResourceNotFoundException("Category", "PostID", postId));
+        // post.setCategory(postDto.getCategory());
         post.setTitle(postDto.getTitle());
         post.setContent(postDto.getContent());
         post.setImageName(postDto.getImageName());
@@ -118,8 +122,15 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostDto> searchPosts(String keyword) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'searchPosts'");
+        String key = keyword;
+        if(keyword.contains(" ")) {
+            key = keyword.replace(" ", "");
+        }
+        List<Post> posts = this.postRepo.findByTitleContaining(key);
+        if(posts.isEmpty())
+        throw new ResourceNotFoundException(keyword, key, posts);
+        List<PostDto> postDtos = posts.stream().map((post)-> this.modelMapper.map(post, PostDto.class)).collect(Collectors.toList());
+        return postDtos;
     }
 
 }

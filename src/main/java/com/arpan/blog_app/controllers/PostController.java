@@ -40,11 +40,9 @@ public class PostController {
     }
 
     // get by user
-
     @GetMapping("/user/{user_id}/posts")
     public ResponseEntity<List<PostDto>> getPostsByUser(@PathVariable Integer user_id){
         List<PostDto> posts = this.postService.getAllPostByUser(user_id);
-
         return new ResponseEntity<List<PostDto>>(posts, HttpStatus.OK);
     }
 
@@ -85,7 +83,13 @@ public class PostController {
      public ResponseEntity<PostDto>updatePost(@RequestBody PostDto postDto, @PathVariable Integer postId){
         PostDto updatedpost = this.postService.updatePost(postDto, postId);
         return new ResponseEntity<PostDto>(updatedpost, HttpStatus.OK);
+      }
 
-         }
+   //Serch by keyword
+   @GetMapping("/posts/search")
+   public ResponseEntity<List<PostDto>> searchPost(@RequestParam("keyword") String keyword){
+      List<PostDto> posts = this.postService.searchPosts(keyword);
+      return new ResponseEntity<List<PostDto>>(posts,HttpStatus.OK);
+   }
 
 }

@@ -42,15 +42,22 @@ public class CommentsServiceImpl implements CommentsService {
     }
 
     @Override
-    public CommentsDto updatecComment(CommentsDto commentsDto, Integer commentId) {
+    public CommentsDto updateComment(CommentsDto commentsDto,Integer postId, Integer commentId) {
+        Post post = this.postRepo.findById(postId).orElseThrow(()-> new ResourceNotFoundException("post", "postId", postId));
         Comments comments = this.commentRepo.findById(commentId).orElseThrow(()-> new ResourceNotFoundException("comment", "commentId", commentId));
+        
+        
+        if (!comments.getPost().getPostId().equals(post.getPostId())) {
+            throw new ResourceNotFoundException("comment", "commentId", commentId);
+        }
+
         comments.setContent(commentsDto.getContent());
         Comments upadtedComments = this.commentRepo.save(comments);
         return this.modelMapper.map(upadtedComments, CommentsDto.class);
     }
 
     @Override
-    public void deleteComment(Integer commentId) {
+    public void deleteComment(Integer posId, Integer commentId) {
         Comments comments = this.commentRepo.findById(commentId).orElseThrow(()->new ResourceNotFoundException("comment", "comment id", commentId));
         this.commentRepo.delete(comments);
 

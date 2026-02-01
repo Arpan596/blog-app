@@ -1,6 +1,8 @@
 package com.arpan.blog_app.payloads;
 
-import java.time.LocalDateTime;
+import java.sql.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,11 +21,12 @@ public class PostDto {
 
     private String imageName="default.img";
     
-    private LocalDateTime addedDateTime;
+    private Date addedDateTime;
 
     private CategoryDto category;
 
     private UserDto user;
 
+    private Set<CommentsDto> comments = new HashSet<>();
 
 }

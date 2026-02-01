@@ -1,6 +1,6 @@
 package com.arpan.blog_app.entities;
 
-import java.time.LocalDateTime;
+import java.sql.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -36,7 +36,7 @@ public class Post {
 
     private String imageName;
 
-    private LocalDateTime addedDateTime;
+    private Date addedDateTime;
 
     @ManyToOne
     private Category category;
